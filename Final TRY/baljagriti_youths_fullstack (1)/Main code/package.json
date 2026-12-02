@@ -1,0 +1,12 @@
+{
+  "name": "baljagriti-youths-website",
+  "version": "1.0.0",
+  "description": "Baljagriti Youths Student Innovation Summit Full-Stack Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

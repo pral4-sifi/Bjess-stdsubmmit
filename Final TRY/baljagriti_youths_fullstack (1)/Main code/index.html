@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-9">
+  <meta name="viewport" content="width=device-width, initial-scale=0.90">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Rozha+One&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <title>Baljagriti | Tradition · Innovation · Together</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<!-- Aesthetic Background School Crest Watermark -->
+<div class="bg-watermark" aria-hidden="true">
+  <div class="bg-watermark-ring"></div>
+  <img src="Bal.png" alt="Bal">
+</div>
+
+<header>
+  <div class="nav">
+
+    <a class="brand" href="#" onclick="showPage('home');return false">
+      <img src="Bal.png" alt="Bal">
+      <div>
+        <div class="brand-title">Baljagriti English Secondary School</div>
+        <div class="brand-sub">Tradition · Innovation · Together</div>
+      </div>
+    </a>
+    <button class="mobile-menu" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <button class="active" onclick="showPage('home')">Home</button>
+      <button onclick="showPage('home');filterCategory('food');document.getElementById('products').scrollIntoView({behavior:'smooth'})">Food Section</button>
+      <button onclick="showPage('home');filterCategory('art');document.getElementById('products').scrollIntoView({behavior:'smooth'})">Art &amp; Craft</button>
+      <button onclick="showPage('canvas-keyrings')">Canvas Art and Keyrings</button>
+      <button onclick="showPage('home');document.getElementById('teams').scrollIntoView({behavior:'smooth'})">Mentors &amp; Teams</button>
+      <button onclick="showPage('home');document.getElementById('thank').scrollIntoView({behavior:'smooth'})">From Baljagriti Family</button>
+      <button onclick="showPage('home');document.getElementById('about').scrollIntoView({behavior:'smooth'})">About Us</button>
+      <button onclick="showPage('home');document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+    </nav>
+    <div class="event">
+      <span class="atom">⚛</span>
+      <div><strong>Student Innovation Summit</strong><br><small>Basudev Marga, Hetauda, Nepal</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Baljagriti English Secondary School, Grade 9 &amp; 10</div>
+        <h1>Rooted in Tradition,<br><em>Driven by Innovation</em></h1>
+        <p>At BJESS <strong>Transforming into Green School</strong>, we bring together the richness of Nepali culture and the spirit of innovation to create sustainable and meaningful products.</p>
+        <p class="nepali">परम्पराको सम्मान, नवप्रवर्तनको सुरुवात — स्थानीय सीप र सोचबाट अर्थपूर्ण उत्पादनहरू।</p>
+        <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">See our products</button>
+      </div>
+      <div class="hero-art" role="img" aria-label="Gundruk, lapsi Candy, woolen pouch and corn-skin hand fan">
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+
+    <!-- Separated Products Section: Food Products vs. Art & Craft -->
+    <div class="section-heading" id="products">
+      <h2>𓂃˖˳·˖ ִֶָ ⋆🪷⋆ ִֶָ˖·˳˖𓂃 ִֶָOur Products𓂃˖˳·˖ ִֶָ ⋆🪷⋆ ִֶָ˖·˳˖𓂃 ִֶָ</h2>
+      <p>Traditional Touch, Modern Value · परम्परा र सिर्जनशीलताको संगम</p>
+    </div>
+
+    <div class="category-tabs" role="tablist" aria-label="Product categories">
+      <button class="cat-tab active" data-filter="all" onclick="filterCategory('all')">All Sections · सबै उत्पादन</button>
+      <button class="cat-tab" data-filter="food" onclick="filterCategory('food')">Food Products Section · खाद्य उत्पादन</button>
+      <button class="cat-tab" data-filter="art" onclick="filterCategory('art')">Art &amp; Craft Section · कला तथा हस्तकला</button>
+    </div>
+
+    <div class="products-categories-wrapper" id="products-wrapper">
+      <!-- Food Products Section -->
+      <section class="product-category-box food-box" id="food-products-section" data-category="food">
+        <div class="category-box-header">
+          <h3>Food Products Section · खाद्य उत्पादन खण्ड</h3>
+          <span class="category-badge">Traditional Cuisine &amp; Preservation</span>
+        </div>
+        <div class="category-products-grid">
+          <div class="product-card gundruk">
+            <div class="photo-placeholder ph" data-slot-id="product-gundruk">Add photo</div>
+            <div class="card-copy">
+              <h3>Himalayan Sinki<small lang="ne">हिमालयन सिङ्की</small></h3>
+              <p>40g= NPR80<br>
+                80g=  NPR1<br></p>
+              <div class="tagline">A pinch of gundruk, a taste of generations.<small lang="ne">एक चिम्टी गुन्द्रुक, पुस्तौँको स्वाद।</small></div>
+              <p>Fermented leafy greens, rich in local knowledge and culture.</p>
+              <button class="small-btn" onclick="showPage('gundruk')">See how it’s made</button>
+            </div>
+          </div>
+          <div class="product-card lapsi">
+            <div class="photo-placeholder ph" data-slot-id="product-lapsi">Add photo</div>
+            <div class="card-copy">
+              <h3>Lapsi Ko Aachar<small lang="ne">लप्सीको आचर</small></h3>
+              <p>280g= NPR150<br></p>
+              <div class="tagline">Sour, sweet, spicy: the magic of lapsi!<small lang="ne">अमिलो, गुलियो, पिरो — लप्सीको जादु!</small></div>
+              <p>A perfect blend of sweet, sour and spice.</p>
+              <button class="small-btn" onclick="showPage('lapsi')">See how it’s made</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Art & Craft Section -->
+      <section class="product-category-box art-box" id="art-products-section" data-category="art">
+        <div class="category-box-header">
+          <h3>Art &amp; Craft Section · कला तथा हस्तकला खण्ड</h3>
+          <span class="category-badge">Handcrafted Eco-Utility</span>
+        </div>
+        <div class="category-products-grid">
+          <div class="product-card pouch">
+            <div class="photo-placeholder ph" data-slot-id="product-pouch">Add photo</div>
+            <div class="card-copy">
+              <h3>woolen pouch<small lang="ne">ऊनी पाउच</small></h3>
+              <p>yyg= NPRXX<br></p>
+              <div class="tagline">The warmth of love in every hand-knit stitch.<small lang="ne">हातको बुनाइमा, मायाको न्यानोपन।</small></div>
+              <p>Handmade utility with warmth and a personal touch.</p>
+              <button class="small-btn" onclick="showPage('pouch')">See how it’s made</button>
+            </div>
+          </div>
+          <div class="product-card fan">
+            <div class="photo-placeholder ph" data-slot-id="product-fan">Add photo</div>
+            <div class="card-copy">
+              <h3>Comfort Clip<small lang="ne">कम्फर्ट क्लिप</small></h3>
+              <p>yyg= NPRXX<br></p>
+              <div class="tagline">More than a simple pin to hold back the wind—it rests like a quiet crown upon dark kesh, keeping a piece of Nepali soul woven into the everyday..<small lang="ne">हावालाई रोक्ने साधारण पिन मात्र होइन—यो गाढा केशमा शान्त मुकुट जस्तै छ, नेपाली आत्माको टुक्रा दैनिक जीवनमा बुनेको छ।</small></div>
+              <p>A simple hand fan made with natural plant material.</p>
+              <button class="small-btn" onclick="showPage('fan')">how it’s made</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- About Our Project Banner -->
+    <section class="about-banner" id="about">
+      <div class="about-banner-copy">
+        <h2>About our project · हाम्रो परियोजना</h2>
+        <p>We are Grade 9 &amp; 10 students exploring how traditional knowledge, creativity, and locally available materials can become useful products. Our project connects food heritage and handmade crafts with practical ideas for everyday life.</p>
+        <p class="nepali">हाम्रो उद्देश्य स्थानीय सीपको सम्मान गर्दै उपयोगी, वातावरणमैत्री र संस्कृतिसँग जोडिएका उत्पादनहरू प्रस्तुत गर्नु हो।</p>
+        <p class="signature">Together for a Greener, Culturally Rich Tomorrow</p>
+      </div>
+      <button class="small-btn" onclick="showPage('aboutpage')">Read our story</button>
+    </section>
+
+    <!-- Mentors & Separated Food and Art Teams Section -->
+    <section class="teams-section" id="teams">
+      <div class="section-heading">
+        <h2>Our Mentors &amp; Teams · हाम्रा मार्गदर्शक र समूहहरू</h2>
+        <p>Guided by experienced mentors and divided into specialized Food and Art &amp; Craft groups</p>
+      </div>
+
+      <!-- Dedicated Mentor Section: Devraj Dhunel & Sunita Subedi -->
+      <div class="mentors-wrapper" id="mentors">
+        <div class="mentor-card">
+          <span class="mentor-badge">Project Director and Guidance · निर्देशक · मार्गदर्शक</span>
+          <h3>Project Mentors · मार्गदर्शक शिक्षकहरू</h3>
+          <p>Supporting and guiding our students in traditional knowledge &amp; innovation</p>
+          <div class="mentors-grid">
+            <div class="member mentor-member">
+              <div class="avatar" data-slot-id="mentor-1" aria-label="Mentor photo placeholder" title=""><img src="Bindo.png" onerror="this.onerror=null;this.src='data:image/jpeg;base64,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';" alt="Devraj Dhungel"><span>+</span></div>
+              <input value="Binod Subedi  " data-field-id="Director-name-1" placeholder="Mentor 1" aria-label="Project Mentor 1">
+              <span class="mentor-role">Project Director · निर्देशक</span>
+            </div>
+            <div class="member mentor-member">
+              <div class="avatar" data-slot-id="mentor-1" aria-label="Mentor photo placeholder" title=""><img src="../Devraj-T.jpeg" onerror="this.onerror=null;this.src='data:image/jpeg;base64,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';" alt="Devraj Dhungel"><span>+</span></div>
+              <input value="Devraj Dhungel" data-field-id="mentor-name-1" placeholder="Mentor 1" aria-label="Project Mentor 1">
+              <span class="mentor-role">Project Mentor · मार्गदर्शक</span>
+            </div>
+            <div class="member mentor-member">
+              <div class="avatar" data-slot-id="mentor-2" aria-label="Mentor photo placeholder" title=""><img src="../Sunita-T.jpg" onerror="this.onerror=null;this.src='data:image/jpeg;base64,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';" alt="Sunita Subedi"><span>+</span></div>
+              <input value="Sunita Subedi" data-field-id="mentor-name-2" placeholder="Mentor 2" aria-label="Project Mentor 2" >
+              <span class="mentor-role">Project Mentor · मार्गदर्शक</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separated Food Section & Art Section Teams -->
+      <div class="separated-teams-grid">
+        <!-- Food Products Team Section -->
+        <div class="team-section-block" id="food-team">
+          <div class="team-card food">
+            <div class="team-card-header">
+              <div>
+                <h3>Food Products Section · खाद्य उत्पादन समूह</h3>
+                <p>Gundruk &amp; Lapsi Ko Achar</p>
+              </div>
+              <span class="team-count-tag">5 Members</span>
+            </div>
+            <div class="members">
+              <div class="member">
+                <div class="avatar" data-slot-id="food-member-1" aria-label="Member photo placeholder"><img src="../Sumin.png" onerror="this.onerror=null;this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAYAAABxLuKEAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAHdElNRQfqCxwHBTU4n22RAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTExLTI4VDA3OjA1OjUzKzAwOjAwiZVRAQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMS0yOFQwNzowNTo1MyswMDowMPjI6b0AAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTEtMjhUMDc6MDU6NTMrMDA6MDCv3chiAAAnS0lEQVR42l28249lWXLe94tYa1/OJS+VWde+X+bawyE1HIqgSJE0NRYNSAJsP9gg9GgCfvW/4GcDBvw36MWQDdmCIdCARNiUR6YkEuRgOMMZ0sOeme6e7q5r3k7mOXvvtVaEH9Y+WTUsIKur0HVO5o4V8cUX3xfryD/8vW84EhjHgcWixXxkdRD54hff4hsf3OfuiRLbiabNaDAQwd3RAKhjAmjAXMEasEBAidoQvUO9IxJQnyg6ERcLxhyYbGK0DdmMztY86N/mfvsWXV6juQWNmDtmjogiorgDDrghZuCOBAEFkQgeKJYRgyEJF23HRzfXbG42tBg2DoQ24l2LNS1uSg6KKZTtSBci0kTwQvz93/8Grg2iiiqUMtJ2DevVgq7JqExoCBRPuIAIuOn8AydCVMyVKC3L/pTGlmRLoEayicQNyQ0tBVPB3bDo5DxhpbD2hzxcvM9hfsByd0JQ8JBIVnAXBFBAvAai/nIcAww1EBcEw4ojBQZTrrRhiC0Xmy2lZK6nLaqgLpSUKMUxUbLVd2wdckkMeaCYEb/07pKsAuqIFiDWU2FH8ox5QVVwC7gbCGBOEMW8BY+oCyEI5jckJjLOVBKZhGkGNSQEsgvFM54STTrkgHc5+wl854ff5bOfnPP+m1/k0f1j3n77Hq+9/pAQAiogGFgBM8TB3HEcwbGUkWygDghiDTtp2R0s+fH5JaNGFgGuxhukjRAjrhEnkMUwFRoJrNcHRA3sri/ZuhNDaEASY9oSoqGROYXBJWOhYKKgEFCCK412RFaYdbgHsm8p6YIh3pC94A4aIgnDgiPiBBckK80UOAhv0PNl/uB//Uv+7R/+B3Zj4mqzI/DnLNvAl959g2/99q/yD7/1W6z6BvUMbrh4LaGckKD1jKzgpWDmoA2JhqlfcRWUx1fnHPUr+kZZyorzNJCt0IQGFSW7wT4nNWCiJFEurRA3/AwVoIMsc5qq4AruRhEoKgiKSkNEWdmCnju4HpIsMJRLJjHMd6jXcsSMNhpjSUwyYV7otse83f0Cd8PX+Jf/+x/zB//8X/HOw2O+/ksfsNlsObvY8PTsnO9858/48G9+RAwt/+hbv474iEs9IMEhzAUlAboWb4WAkK3lWWrZ9of87MWnNFroSQQgNpGUnKIQY8DMSVZQFELARTENeNNimoijX2NiQINaCy6ITIhMqATcI+QAqow2MHHNNl0RyjOaZo3SgwdUWxpZIqZMbpgWTHaYXZCHQu8nvL76Bo/aXya96PjBf/wLfun9e/w3//Xv8vD0Lm2zYErCJ58/4f/69r/nf/nX3+Z7f/UDfvdbf48QFKEgXpDQgEQcBVGc+lUMNkkY+p4Xw46bzYaFCp5HsgYMhxAoGpgqGjCIoOKoG2MpqIOZESQQTQKWZE6p+nsIkUCkHe/Sc5+oK4oZg5+T4wUlGjkIRTLKBhEFV3JyTAJJnGnKxEFYh0Pe7b/IQ/8SHYeEyQjtyH/y27/K977/A/7Vf/wRm4s/4e2HD9GciOI8enCXr3/5Hb747hsVZDXgpSAYagX18jIgxQBlLJGhOWZYLfnss09YNC1d3hEEVGuKSWwoITAVw0zIUjOtcZgEYqg54MWJB/k1nIxownXC3Ii6oG2OaPw+a3lIK2tMMpcmXPqGya8qALogEgDHbMIDjCWTcqK1BUf6Nm83X+WE1wksIIPglJtz3lyD3V/wf/zxdxgm4+985Wv8u2//P3z/hz/k7Xff4h/85q/zu7/xd1moUlJGJCIieC4Uq9CLCCothjIVkDtHPBkGzrc3vLNu8N3I0ekpFiI+bvGgWAgkq0GtFQFDyVwOWwjCZR4YihEzE1kzk11T8pYpj6j0LNoRs6eI/5AmdIg6k23Jsqvppw1IQzbD3SsGqdEV5SDf5X54hzeWH7AsD5DS4lIAozg0yzXvvvsWbx4o7x4vGEskBuPeN77E33/vLnfeeIu3vvQ1losVGOBaG4I7VmJtmjhiioeOiwzp4IibJvD44085XEQWXeTybIf7RAkdV+7sBNSVViJjAKP+7EWElBOWneSGqBCvygWG4GRQ8BAoGDd5Q9M0mBs7u4QCIQQEpbhQzMkyYu4IgprQjg2H6T732y9wN75HMx6QvWINFpGScQSNDf29R5xtnnPQR9pt4fz555y0wv13XuPkC19g+c4XKMtDRmZAcEMRmibMPKaAKddJuJYABwd8+PwJY9rx6OQUthskZco0kVpjKglUMM9kM4o7xQxVAVWKcPss4hDX6ZQylsoXpKDB8GgMNoIGkhfcCwg4ghXD3DApTJYAoZMVMS940LzNW/0HLOQ+Ia9RVVx3OAly/coZNAQ0KNI2JE+0XeD0uCdNA1OAo4ev07dLfMwgtQu5OKaV9bpDLoVSlPNtYbNYM44jj89fcHC4pFfQNNFrQFVo+8jx1JKGkSEYsQk0RHLJiACqmBuOUKxgLsR3uq/Qx1NUIrkMTGHLuT1lyo/Z7J6TGAgaCCFQcqFpGlptMZxgDWUIHPtrvLf+GqfhDZq0Qj0gwcDrqbpV5lwayH1PdqUrShvXqAqff/IT8vaGo+MjDl9/jUljHTfyRBBoNFQuhGEoxRxESeZY0xKPT/jo4pyGwN2DQ5q8w7wgXSRFocW4Expu8pYJx6UCrrhh84hRyZcQVJCgxBvfsBmuoBjjeMPIDS/yU4Zmi3aBqAGzQrJMcSd5QWUk0NCVIx7Gt3l3+TXulNeRoadoIceRwEjISvaWG13x1CY+v77i48snpDHxO++9z5245vjOMb1mdBpYLA65WRwyNku+nxLf+emHPLx3yttHxzyIHXeaBa1AKEaejKtx4EqV62HLxdlz7h4s6CyjlvFGgRZpW9oQOT04IixWhN2WwYWAMnjC8BmzhDpYOEQlfph/RBsCi7al7SGYs04rQo6oFjQIU3HGPOEhkcsWn5S13OELR7/Eo/ardPkILGAhYxiYYDRcEPipFX6w2/Dd8zM+PttwmRL3+oZHlvi1u/eRi3tghrsxdMfw2ld5fHiff/697/Knzx/jF094e3XAW7R87dGbfP3hA95u1jBkxr6FwxUXmyuCZlYLQctIziNx0RGCU9lgZMKJbccdiVyNI7tSkBARHPcKE6IBd8fEidtpZKIwCHQaK4aIkzGkZMZhqC/AyNNAwHkjfoX3l9/k2B+gmw4Ro2jBQiGIo6XjRynxLz7+kO8NI3/z/IzPpy2DRELbc2crlL/4Ps/f+wK/8M4v0mkmS+GKwF9dF/7oz/6Mvxg2fCbG5dklP3xxznpyTj78Kb/89jt8cHSPv/feV3l49z7jcM35bossW8aS8JJYNgGNAZsgWalZ4Y6Ys24bFn3PZhy5mEZ2OVEcklQmTFAaEWLf9GTbIFFJUqABwzGHQs+QEyqJmJVjfZvXV1/itfbLLKcjdIpo1tqKxTBzNhL4wfUV/+wH3+P/PT/jsxcblnHJjRbSsqPVhkuN/PuLC/70z/6EgyDcWy7J48CL3Y4hLhhKYOOFVJwwNQwlMexGzq7O+ej8gn93/y6frhZ86/gA327JqdB1QvF6oCah/jcIGhQXJQbFzVAHN6OJDau2Z5smLnZbbnKqhST1+aP0Izo5yVPtijjZKlp72dGy4MDf59Hyy7zZvsuBHaBjQD0AhjfC2CibAD+6vuFPz6/4g7/8IT/ZDFxeD9xcnBNfa5mmVIlYuiGGnhRbrqyQx4H2ZksAxuBEJhahZZcNMSA7ZhmXhPsAg3F+c8O/+A9/xN989CEfnNznznrNHVqOmh4tDRIEE6vSjUC2yqGiBkrOiAhdCHSlsI4Np8d32ObMZtxxNe64wom7aUtwJzS100AhOnia6OyAB92XeWv1TY7tLdrSo5KwxnBXpMCkgf9vd82/fv4Rf/Tpp/zg0zM+f/qMw37F5vk5umwYBabiaAERZQhCsYwXhwypWBWMTJimRBGrXMUL2gCjEErAaLFhZPPTj7hMI2ff/yHfPTji8OFd3nzzIb/13nv8xsO3WAnsbMAFimXGvJ1naMWyETSg0lb27JGejk4CR8s118uem1yISRMAY9rSNB2BluE6sop3ef/gG7zef4nFdEyTe8QzyIDYCAkSLc9O7/DPvv9D/uX3/4qnm4Ht9Y4+CJunn5NTYX3nTdIEzCKSuzDlfVAKTAm3goeAREVMkQDr2BAaZTOMqHk9eg0YQtP3cHiABeUyRHI24vMrrk+3vPVez9HmBaNvGRqpXbhkMkISIwXF2zpUxrioE3YaaQ2IARdnpUKsD9zQ5szBFFmXNYf2gIfL9zlM94nbAOUK0jOcgWI3eNkhBcYcabb3+M8evcWff+9DPnn6OVIcLxPTs2eE1ZJGhLEUSGkWmwpWCpLmr5xrwywFsVCVRAusY0/fRG7GM0qpIpVh+DgiGmgOjijrHvFCM2R++fiU//K9d7n72Y85uPoM4oSHBUhTy0oDLrHOSRpJHvnxWSGNO147PSCfn9N1PY9OThglEP/uzQcgAd9NyPVIPylLiUT/HOM5o3udNywxpcQ0TiSrf99dTzx5suXOl77Jf/8Pfof/YfN/8sff/UvS1XNeX3acnDxg4yM30whTQn1ZsyNlGAsyFUQcmbEAM7SJeM6cXe+wlCjYPBEURCDsJqafPaX87AVyd81qHflPv/6L/Le/9ivkv/4LPn7+mEMZmMIIEuikJTYQQgMuWKFO4xb5N3/4XZ49+ZTf/ye/RXdxBkWx47uk9SFx87/9kKZrKCZM5mQxtK3qXfAGNygYxaB4wzg6FgJd39C2HXe/8g7rd97g9ME9/sff+6f8z8f/hseffcQ/+t1vsXh0n//p//5DHn/2MyiOzvMIU4Kx4Kkqhi5U/lCMVhaYwrTb0TSRtBvQEJD59QcHK37l1/8+v/D2F3lx9Yx+afzTb/0OcXtJOj1mt16ypTCpUVJCxkwsQoiR0DRoE0GV7MLRN+GH//aMy5MTXr9/l7gdSVm4biNxcmO5esjJw9dp797Duwbbi0JW55IqL0TadomGBmJEY0RiRLuWyZyy3fL2esV/91/9FySBg7blRuCDB2/y7Z/8DKgcBzckG1ocrOKOBfBcIBUyA83RGsulTuzFIGVCiGDG3dfu85u/+Tv8xjsf8HC15OzsE148+whnYnV8SmlaRKuQJSi4V5kiKKZaHQ6tYv4Hr73HO7/2KzSHay7TRDvsmC43jN2C+NY//s85OH4d7Zdkr/RYEdQdpBIjRVDR2jpzIQTFrVAcXIQQtD6kZdpQX89uYNV2fPHomMVuYNsq0ZUyJaQYWJURsJmSWyVgZUwsRfGupQwTDUryUrtUzrz34DXeOLnLcb+gQ0jDjt2wJXaB5FID4oIjxNiiYT9bCSbgVgPjwQl9x8F6xWDGuFiiq0P8+F5t7QfvfB2XUFukWFW8qD5Oloh7DZKnhI0TqgGRqtZXsUiJGghIxQAFVWipuHAUA+2U0NjSIoxjQrNRSlX63R03R9xRc0rO2JjoVj03FxfEAqKG9i2dRV4/POb1g2MONKIl0YZA09Tx0qUaT6K1GxUv5GwUL+yNFxEIEomqSM5YKZTioIEiQkZwL8QsSgjLqsWQSFKlRA0NSEBKIQ0DMiW0ZFQEB0y4NcLq7C7oDKIigqtgIpxdXbIbBnTREBBsTMwqBqiis1iEzV+lMF3fcPjoFHGn3Owo0Ql95HCx5ouvv8Xd5ZqmGOJGlVOE4sa0u2EcdlWdCxEhzFrLPiwgVV9BACkFqYWBaKCokHDMC9EWi0qTgeIBIxAkoBIRS9i4IwwjsdR0RhwXRagmXdVpmKfUGjQthhYjt8523JFyqtKBGaUkvDgqAWTvNEql4loJZrm5IXJKf7Di+sUFWmBpzpt3T3n/wQNWqphnIDGmkTFnmr5B8SrsByWXRKAQpDoAIVRpNBerh6lKca/AL1IPGUXMaZqWGE1xqqIlqrQqNCL4NGLbG2LOhFItURfB5+yQWTx36kNB7SwOqGg9Ga3dwEshtg1TmnCbqb4a+xe6VesXBVQo48i0uaE/PeL6Rx/RXE40x0d89b33eevkPqF6azjQ9j1xWKBtxEPNEA0BZm+wmGNSVTrRgCu3gTGtXbIATWzqYXl1OTW7YQRi0xFV0Zwo11dMZy/Q7Y44ZSSXOQ1DHdU13P5ge2dhb5/qDDRFwVVrNpnRLHpSzohTgd28BuSV2hdVRATM2J5f0h0fsL53Sn5+AVdb3lifsJRIKUYpBUPQpsO0wbRBwoImLmnjiiYuEV3g0hE8IFat5Fyckpw85OpqFOi0o5XZy06OEoih7SvACogVbJrg5obOMkHC7NJVOu5Ba8+ajbn97+4OM2gjSvJ51glCLhmNkdB3pDwi5lAcQgXe2/dxx0uZlTRlvN5CNh794pf55LMnNJuB+3Q0lQ5iM6q5BELbc7A+gAkOFivMapCvdjsW645OwIKymQZC39CgWCpsbSTGyOHqAEHYjhOTJA6XC6IOO1wVcMo4wDjQ4ESpAanlU1PPRXEXoMwCzyvql1T9K+WMCTRNYLDC5y9e0B4d4U2EMmG5oC63Wwv70txHWSSgClYS5z/7nNNf/Cp3fulLjH/+18iQ8FtXopZHchizsSYQzTleHOFegf9mmzlaHnMYAlMAu76i73tWsUeL83S3odHAnbYGpvGRISROFmsiuw1uhZQzUWb+Mj+67oMz14tJFaV1/xQ2t0cRcKGUXA27GDDLXE4jP704Z/3mG1yYk8YMBh50HgEqplSNAyRE1A2yo8XZPnnB1WdPef9rX+XHTy6wJhAdyIZKdSza0LDoFyyODvj8+glld8nR8Qk3w8THw4aLS+O1o0MGK3yyeU6fex7dOUVwfrq7pHGhNJEowuOrZ4xesBaip4kyjDQx0jQNFX8qpuwRwPctdQ+8XnkHM1ZoUErJWM6EpgGrgDa40d0/RXYT48U5pRRijLe4IzEgcydzETwGTKQKSoPCduLTv/ox909O+OZv/wa67qvIZI6oY24gzmSJz28u+LyZ+PjyU5rxjCEXbpjgasMPLh9TmkCJQhgmPnyyxXJhIwU152+eXxFLwUp1JT56fEYs00AXG0Sg5KkGYQ6EuN7Wv+jLjGdml/tfbooXQ8XBM1oCKoE0TEwKF9NQs051djArJglCRCiAR8XnDYaw6OkOj9DtyLDb8Jc/+mvufOObjGKMZCSCKBQtJDUGS2wvz3CpfCZPO1wjXROZzbKqWsQ6vRerlKNterIVtg6IExtB3Ei2I3ZtrKA5Y4aVWiqCzMFhxo+Z7GD7FnILvgI0MeBaeU4FWKuDn0ZyMYpVh6/S9QqwqlpXOEpG44LQxMpnHIbY0PUdbe64Kdf85OmnpEdfmINanWsQliFy3C544/iQMRUudlu8aUmllpubQTAKM2fBkFBdgpBhMiUFRWJbvfBc8BiIZAfNIBCkaqRmNuujNgepmvaV24bq2s1sUkQq6aNanaIQPeHSsE2ZF5srChmPQghdlRwMmr5DglKmqc4x04QGJSx6XKG4MQbQvsFlzZCNRluUOpJYqAacqtJLw2l7AFHQ0ZhEkU7pmpY8TaT5Z21iJJVSRW+giXVuyuYIhgRFYyTlSAwaEfW6AjYPWyKh/qMwY0kl0HX1wgGxl2X1sqIIphVcBYooR13Pr548Ir8442kYGceRFJTJE1ECrkrql7WLFMNN0MmJXccyBro5U5fLY95bHnPfWzoU1ypaF3xmr4K70IWGdb9iKBlxYaUtJSi7eQ9mGXssOkNOFDcWsSGIME0j7k6IkbZt2d0Y0RAsF1JO5JyJIRKbSAgBo2qmKdU2qSEQY6zLQTnX0rMqNIkKUTtEI1mrYn+/XfN7f+fX+e3svNgO3AwDyQuPnz1ls70hxMDqzqruubiTpkzJheODY77y2jsctj25ZPpFz7rtOJKGUAxrqgTpUk85xDiXZuR4ecjNbkvXtCzaDovG9TgSEBbNokqasx580PXgzmgBK0bfdjUDeydqrJuWjTaEpgrFMmeBAabgseaLqOBRsZQpKVcPOSfcoWki2tQ2PVomJ6HgHMiStl/wbn+MCQw5cX1wws3mupaRFpYHKxarGqA8ZSjO0XJN07SQMmU7oVmQw4aBjI9GUcejcLPdcrXZcHxwXBlwLkRXlDoXFTfMHZ23Pp06EpgbZobu5ygKGiJuRtCeuHfgVHXWYGTmlnN5hEjT1gVBt4K5IWJ0bayCj7f4vgSDoiIEGrzvGK3navSqAM7Nv3ima1v6O3cYdwPXw4bddiSEnq5raGJDIrNNI704TXI2z85QVU41oMdL0szSMa8Z7YmpJBayqLPRnmIB2avPbUAqhVxqdYAwiRGDVHXSHBumOmqYE5nBU/Y44i+DMvfUl93JpK6PWl0StGIzJs2nYbUli0RMG7IEXPeblgUc1By3ynC75RJrncvzc2yakNDgUg/DDUp2VITFvROaGCt7dmhDS/aMSaGkiZwnrrfXHN85ZtEs6xgyd82gga7R6ku7EWND13b1ML2S0xADHpr6yE311uJeR7nlJK+EpWD7YWhu51ZJUM6EOUvmeBJUqfsIsU6pqqgrbpCyk8tUx45cGIaRECL9omfRtdw0gYvrS2LX1l1cqDqtzqxKIQVwCk3JRJ+HU4f18pCjNLFsl5RS6q6O7pvEnP3zGKGq6LzOUtutzLIHs7g1W7nuRAAr9rJ8/GVgkNtV7MoHzCrrVUVCqA1J6uAoqrPOOq/Bzum8N8rdnFLyPJUXdsOAkxjzyJOnT4htx7oc06lCqUw4S66b2kExgZwzEqDxWNm2OIt+yamdsuxXyLzfcktKpQaCPam0Kuq/WhD+83+4xddYB7Kf77z72Wgm64jXwOwVMzTMUspM9FSrLuNVshKs7rNoRLWehu1FaC/EGNgN11zfDOzGgcdPn3Dn/gNGywSrGwhFBXNBMZrY0oRIYH/i++eoILvqVkSJdbHJbR5GZ8XI501erfxM5GVUbkeeVzbOQVAXIgGK1drXuWzqnq+gxetyTZmzZZ6iEamptyd4+0FzXqnAG2Jy+lCIKnhQVIVxHKoMWTJmRkojbkZcLinLFWWxYBgTvQb2o1gwQW0eUxScSDFBYqSmlhE0sqdbMj/5bVnsD3wuCd8H7W81mT2xlzlt1EsGq+tk5lYvLODVNZxfqVq5gsb4Uqjaq3h72UDklcBVtSyqENywVPElxjh3OiXGiFltpYvlkuPjE07uPajdw8oMbUbJhXEYSeNYBSqrRHT/4DWA/koWzVLJ/HfbqwK+v33w8qs2jFrmPned/ftFS9PMXQRXq4VghherMuNsl1iZ8WXuVKKzdOAz2O2/+bzLFmbA7jTSuHE9JYrV99IQ6LqO3W7LMI20bcf9e/dZr9Zwcsr10ycsNNCoYlbmLHh5vm4FKwJhj/+yL+CX+KH79fFZkZY9hsjtetlLgfZlSe0zLtqU6qykWr0PgTJlFBiT1YcpgTROt/kWQiA2bfWFVGi7torJqvPwWW+ZKIbmRONC3/cM41hXOrC6itF1JIfDdsHR+ghMWB8dMWwuGXcjIkqMddisu8RVe7bZbhGUl7lSvSTmXOY2EP7yz3MgzApWjPCqSMbPl2Hsu65Gb1bq3Z02BnDomva27rztbmvW5yDcNvgZZ+rJRdAG9YSngTIWgiyYpoSqEEJ7O2I0sadtIt3RHWLb1YVHVQ6Ojji/+gxCgTDrN1QcNHPaGCFEJi91RcxnviWvFJS/0kheIuBt69EQ5vXVOSDzjZYK6UJ0M5zCXvtnL0ipkEq6BVjZcxakSqFS3Uf1GYQJdY0+tjgBTYXdzQ1YS0BQFa6vtwD0i0W9X2QF8Ujb9C9/cBXatkMc0jihTUPKmSbI7fe0bBB91l/2U34V2W876W1XBfwlU3uFjMyX0GpGWi64260sElXB9npMVXKZdRsk6MxsZxzZt7ZQdWA1R/b3q/ZTuRcaz6TdDTeTYV2D4zTScHJ6wvZmyzSOM/WutR+Dolbl7VImQhDaZcdws6UpHZYLxFJvDyjYKEQx2kVHmXVpw27xhlmM32fOz9EQ81tSuhf1a3K8bNnmEK+2AyVnmliv2uWcKaXQNJEiQpk9nzCDWS4ZC1rVMK+uQYgtNu/8+3YgpBuILbv2mLI+ghgpzy4pKeHu9T1m66RpIzEEAtUlcCtoFFZHay7Oz2nGhja2uAk517ZfWZMRoxKaUC+iyW2zfQV062EXt5etWF/N/r/NY24pDjGujyglM87mfU0nsBAg6O2blLmdqQihWaChm3+8QA6RrMqYCtZt4NJJFpCDh/hqTRNBzraM2x3DblfnIa1OZB086+zllusNEw0sDleELpLSxLLtsWwUErFriVonfBvr1UOZMZK9a7G3b/YPHvUV77p2JZ9fc0tuZ5i4Zb55dYixHxIhMntIKhSxl4ROlD1dcolklOJghGqII7gYNAt23QHbMaP9AnOh3Ey4djRhQb/u2flEMkNt5hxmYBnxhISKcbGNHBwdcH12xW4Y6Wb/a9pNqES0iWQztORqxapSeCkt/JwtY+WWuOHysn/Zz88He0LgQEzUbSPLpeqis+cjKO5ayQ/cWpz7CdzmVUbm9ozBNBVuirNLji6WhK5jKsb59TVrMbqgNHG+ZzQmQgxMeapdao8L+7FFhdXhmt1mxzCNxNjSNS3FjHEc6OOKGGO1WzFKma8Gzqq9+76QXgXhl3x0T+b2rV5uW/ocGFzxbC+7jVbcSLnUzPFKyNwFtz1q1Rdn82rDlpqeSSI7Aesi2nWE5RKGgZ0VxCcWi4YyTiyWS7RxtjcDTWwrduWMNC9T2wTa5RJtIiUlht2ORb+kX3YsVkv65ZrRSr0GQJh3jX1m7i8f+Of70H4m4HYEuB2SX3E9AKKkevauWvWO+TIFqmQUk/2FJ7m9PFUVMCHjiDZ1f3fKJHRuf0Jse8yEzWbL5eaKy3TJ6uAOhxoYh5F2dYCZMqUdRgX8tm3rsC71kGLf0nQtPhk2GZeXF5y0d4kxknJmTBlXaPoI8+Uicf+5UAizn/4q0L4Ctv5Kxsgr7SvWsqh3l8l78abqvaINOBQU0QgS5iVpoQSnaCG4UabCthjXVsga6JslQuDm5oZnz5/w4cc/psiOVYj0i2N8mIBrVusVQSJDqncW5nWWmayBxki/7JmubmibyDSNPH/2hGyJ5fqQ5foQmkCWao0Un2bCtldMbN5mmO8hyavZVImqi96GcB8vxYiqSpo9oGCG51L38Km6S4xtBVAEJFDMZzWs4OpIqVtJmUDSQGg6QmxJpfDi6ozPzh7z+eYZumy4sEKOkVYKeXvDQGG1OgSB3XbHugsQIq/KiMvlkutwgWejiUqaRq6ePyeK0HcNoVuSvMxEL84BmTuUVRfBxAiqhJmnvRQc9GWFvZJnhhFjUAr1VlcQr+umORGbwESgFGbQnXfmREAi0RWKMuaRa4xBFNGGoB0pFzbDhsdXZzweNqTVgsODI47vvUYbV9j1C9JU2E0bchbunJ6yTVtsNCTO88+819v2Hc2iI92M1Et4gk+Ji+fPSJY5iHeRZUdxKMQ6ee/J6kxO21t7/GWpCY5Iud3ReRWN3I1oeaJRwXLGzcg5oU1ANNLM0kEuVr1irbdkXevmpZTMdS5cu5C1I8YFxY2SR843F/zo00/42faaQSLvnD7i6OgezSTouorSeGI37IhXl/TLtg6HZngAt3y7EtIsF5TktG3EcsasUErh4uycLM7Jo3u0XcfO91tf3GpE9Vqi1mFyvlcps+fN7YV0XtFnalnGMk1AAjNiaCrNFsFE8SnXRb3YIOpkKSABYjXwxyEzoExxgWlHDJEmGFcvbvjs2WNeXF+z00C/Oubu4T0iDeaZ0ES0jeRhQMz47NOPKCWxPl5z+uge3eGikr9ZHVwdHUARDpoFyWohWJoo4460GTgvz+jXKxbrBbFryVjtVrLfFfx5eWE/ReNVAGPGoX37NhGijyMsOrSLs047bzAooBGdP5VDSqENs7mfd1znxIukXMgKDx29Bvoo7KaR86sLnl6esysDC1E+ODnmiwdrFnng5voK2e1oBI6Wa8qUCAun5JHgUi/h53J7e15FWPQt1gfG7Ya+PcBcuR537MYd2cGyctgs6WJgktqd4lwyRfj5IfIVIlM/wKOKX/v9QoCAEEXrkrDM0qWV8nLo0gaC3LYzlbpNNU2ws8gLc8ZFz3qx4qjpCBQeX53z/OaM83yFy8i90PO1ozX3GIgF+oOe9mCNZ2PcDSSuKTlhGOujIzT0mFVhrIJKpfPL5ZKr7cDl2cfkacKbJYvVMQerQ05Wa0QmkgzM2ne9rAH1xq+UWxy5DQrUPRvqgsDtdtfscEZ1w6aEp0yI8SUPcEc0Y0Uos+WK1Y8lyTkgYcXoOy5LwSXTqTBeXfDsxRMenz3l+dUZOY88vPeIe4sjpETEDbeRqxef0qSprmnEwGKllEnpjhbUDep5E0LAwtxJzFm8dkJ+khieDTRuHLWKn33K2UcvSGlk8fAhh289YgBMhKR1FzAWbmVXv5UppHpTZjRNmAWsWhERIYZcpUP/W/VX9dCEuBD7psqWOeOpEMzpysjbITAy0lw/YyGZ3dU5ZXiOT1fc7RukWfKNBw946LNipjBsr7C042C55Ozzz7i8es7icM39R49YaprBdVYGgmKxWif7JaXl8TH9MHH+2afsti+4OnvB62++yXvvfpWtRLxtq/WbC40UilaOpqK3m+77gTPkatO2GqplW0rdNkWJYR+M/Tf3aqzVCE+IClqqDqzz58YIA30ZOJYGKROaSr25GjJ2esCvna4ZzHBVWg1I2pAkMOKcHC9Zv/kAydB3Dds/+QnPfvYh6+GGdvuI2HZIiAStc5DNXaaYYSmTy8h09pQnH/+Ix9PE6euv42Kc3VyyODoiZGeZJhqD4I6HQIrh1krZU9ygATMB3X8WTvXpQfDYEKsaN/MTf7ml7Xi9CF5GfHK8GEG0blyW2aljQphq55sdvDDv1Kyh6iu5gNQ5q2CcXTzhqTvjdkvZ7ojivHH/Pne6jm4a6+ub5vajmOK+rHOp1/bKyCHO+w8ecn2zrXh5c8VmGrh62lJyYdn13D89JYTaPGKOt4tOtY1XuGgk1pv6pd6hul0OHo1oqrNiXsHV5v9pZpVSF2Ca6gfjqFOKoT5/NtXMMGXvAUkFyjIr+3ubA3G8ZD7/2Sf8+JOfEmPDwWLJveM7LO89ZNG2dF1faYGEW6lD55S32aFXVQINoV3SnXScnt5nM+y4uLzm8xef8MnjJ4gIX/vgAx4cn6BBkGKEnG/tZJ13ACtfyTN0eL1tMxNBzSBX3/22uxVE5388+yxI3a60WcAyr9N0aNsqhJaK9GHeuDSrtLseQJldv1qCdTU+MaWJi7Nz0jSxaDsOliv6/W5LiDM322+LOsXLzMOqQ8Cs2zC/t84eV3FnLPOt26ZhsapTuUvFl+B1U33vN+0HqnoPgpn4lVvHIaL8/9nRYdjSnseoAAAAAElFTkSuQmCC';" alt="Sumin Gautam"><span>+</span></div>
+                <input value="Sumin Gautam" data-field-id="food-name-1" placeholder="Member 1" aria-label="Food group member 1">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="food-member-2" aria-label="Member photo placeholder"><img src="../Ritik.jpg" onerror="this.onerror=null;this.src='data:image/jpeg;base64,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';" alt="Ritik Gautam"><span>+</span></div>
+                <input value="Ritik Gautam" data-field-id="food-name-2" placeholder="Member 2" aria-label="Food group member 2">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="food-member-3" aria-label="Member photo placeholder"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23e3ebd2%22/%3E%20%3C%21--%20Shoulders%20/%20Shirt%20--%3E%20%3Cpath%20d%3D%22M22%20118%20C24%2086%2C%2096%2086%2C%2098%20118%20Z%22%20fill%3D%22%233b5e2b%22/%3E%20%3C%21--%20Neck%20%26%20Head%20--%3E%20%3Crect%20x%3D%2252%22%20y%3D%2272%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22%23e0ac7e%22/%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23edb98a%22/%3E%20%3C%21--%20Smile%20%26%20Eyes%20--%3E%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Cpath%20d%3D%22M52%2065%20Q60%2071%2068%2065%22%20fill%3D%22none%22%20stroke%3D%22%238c4a32%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M32%2048%20C30%2024%2C%2090%2024%2C%2088%2048%20C82%2035%2C%2038%2035%2C%2032%2048%20Z%22%20fill%3D%22%23291b12%22/%3E%20%3C/svg%3E" alt="AI Portrait"><span>+</span></div>
+                <input value="Aaron Baniya" data-field-id="food-name-3" placeholder="Member 3" aria-label="Food group member 3">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="food-member-4" aria-label="Member photo placeholder"><img src="../Aasrika Neupana.png" onerror="this.onerror=null;this.src='data:image/png;base64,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';" alt="Ashrika Neupane"><span>+</span></div>
+                <input value="Ashrika Neupane" data-field-id="food-name-4" placeholder="Member 4" aria-label="Food group member 4">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="food-member-5" aria-label="Member photo placeholder"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23eee0d1%22/%3E%20%3Cpath%20d%3D%22M26%2055%20C24%2085%2C%2096%2085%2C%2094%2055%20Z%22%20fill%3D%22%2324160f%22/%3E%20%3C%21--%20Shoulders%20/%20Shirt%20--%3E%20%3Cpath%20d%3D%22M22%20118%20C24%2086%2C%2096%2086%2C%2098%20118%20Z%22%20fill%3D%22%2376251b%22/%3E%20%3C%21--%20Neck%20%26%20Head%20--%3E%20%3Crect%20x%3D%2252%22%20y%3D%2272%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22%23e0ac7e%22/%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23edb98a%22/%3E%20%3C%21--%20Smile%20%26%20Eyes%20--%3E%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Cpath%20d%3D%22M52%2065%20Q60%2071%2068%2065%22%20fill%3D%22none%22%20stroke%3D%22%238c4a32%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M30%2050%20C30%2024%2C%2090%2024%2C%2090%2050%20C82%2038%2C%2065%2036%2C%2060%2040%20C50%2035%2C%2036%2038%2C%2030%2050%20Z%22%20fill%3D%22%2324160f%22/%3E%20%3C/svg%3E" onerror="this.onerror=null;this.src='data:image/png;base64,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';" alt="Dishyan Thing"><span>+</span></div>
+                <input value="Hosta Karki" data-field-id="food-name-5" placeholder="Member 5" aria-label="Food group member 5">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Art & Craft Team Section -->
+        <div class="team-section-block" id="art-team">
+          <div class="team-card art">
+            <div class="team-card-header">
+              <div>
+                <h3>Art &amp; Craft Section · कला तथा हस्तकला समूह</h3>
+                <p>Woolen Pouch &amp; Corn-Skin Hand Fan</p>
+              </div>
+              <span class="team-count-tag">5 Members</span>
+            </div>
+            <div class="members">
+              <div class="member">
+                <div class="avatar" data-slot-id="art-member-1" aria-label="Member photo placeholder"><img src="Dishyan.png" alt="AI Portrait"><span>+</span></div>
+                <input value="Diskyant Thing" data-field-id="art-name-1" placeholder="Member 1" aria-label="Art member 1">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="art-member-2" aria-label="Member photo placeholder"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23e5d7c3%22/%3E%20%3C%21--%20Shoulders%20/%20Shirt%20--%3E%20%3Cpath%20d%3D%22M22%20118%20C24%2086%2C%2096%2086%2C%2098%20118%20Z%22%20fill%3D%22%237a5128%22/%3E%20%3C%21--%20Neck%20%26%20Head%20--%3E%20%3Crect%20x%3D%2252%22%20y%3D%2272%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22%23e0ac7e%22/%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23edb98a%22/%3E%20%3C%21--%20Smile%20%26%20Eyes%20--%3E%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Cpath%20d%3D%22M52%2065%20Q60%2071%2068%2065%22%20fill%3D%22none%22%20stroke%3D%22%238c4a32%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M32%2048%20C30%2024%2C%2090%2024%2C%2088%2048%20C82%2035%2C%2038%2035%2C%2032%2048%20Z%22%20fill%3D%22%23241710%22/%3E%20%3C/svg%3E" alt="AI Portrait"><span>+</span></div>
+                <input value="Prajwal BK" data-field-id="art-name-2" placeholder="Member 2" aria-label="Art group member 2">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="art-member-3" aria-label="Member photo placeholder"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23f0dce4%22/%3E%20%3C%21--%20Shoulders%20/%20Shirt%20--%3E%20%3Cpath%20d%3D%22M22%20118%20C24%2086%2C%2096%2086%2C%2098%20118%20Z%22%20fill%3D%22%235a160f%22/%3E%20%3C%21--%20Neck%20%26%20Head%20--%3E%20%3Crect%20x%3D%2252%22%20y%3D%2272%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22%23e0ac7e%22/%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23edb98a%22/%3E%20%3C%21--%20Smile%20%26%20Eyes%20--%3E%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Cpath%20d%3D%22M52%2065%20Q60%2071%2068%2065%22%20fill%3D%22none%22%20stroke%3D%22%238c4a32%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M32%2048%20C30%2024%2C%2090%2024%2C%2088%2048%20C82%2035%2C%2038%2035%2C%2032%2048%20Z%22%20fill%3D%22%232b1d14%22/%3E%20%3C/svg%3E" alt="AI Portrait"><span>+</span></div>
+                <input value="Aasbik Bhattarai" data-field-id="art-name-3" placeholder="Member 3" aria-label="Art group member 3">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="art-member-4" aria-label="Member photo placeholder"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23f5dfe6%22/%3E%20%3Cpath%20d%3D%22M26%2055%20C24%2085%2C%2096%2085%2C%2094%2055%20Z%22%20fill%3D%22%231f130d%22/%3E%20%3C%21--%20Shoulders%20/%20Shirt%20--%3E%20%3Cpath%20d%3D%22M22%20118%20C24%2086%2C%2096%2086%2C%2098%20118%20Z%22%20fill%3D%22%238a4b62%22/%3E%20%3C%21--%20Neck%20%26%20Head%20--%3E%20%3Crect%20x%3D%2252%22%20y%3D%2272%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22%23e0ac7e%22/%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23edb98a%22/%3E%20%3C%21--%20Smile%20%26%20Eyes%20--%3E%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Cpath%20d%3D%22M52%2065%20Q60%2071%2068%2065%22%20fill%3D%22none%22%20stroke%3D%22%238c4a32%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M30%2050%20C30%2024%2C%2090%2024%2C%2090%2050%20C82%2038%2C%2065%2036%2C%2060%2040%20C50%2035%2C%2036%2038%2C%2030%2050%20Z%22%20fill%3D%22%231f130d%22/%3E%20%3C/svg%3E" alt="AI Portrait"><span>+</span></div>
+                <input value="Aajiya Chaurel" data-field-id="art-name-4" placeholder="Member 4" aria-label="Art group member 4">
+              </div>
+              <div class="member">
+                <div class="avatar" data-slot-id="art-member-5" aria-label="Member photo placeholder"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23eee0d1%22/%3E%20%3Cpath%20d%3D%22M26%2055%20C24%2085%2C%2096%2085%2C%2094%2055%20Z%22%20fill%3D%22%2324160f%22/%3E%20%3C%21--%20Shoulders%20/%20Shirt%20--%3E%20%3Cpath%20d%3D%22M22%20118%20C24%2086%2C%2096%2086%2C%2098%20118%20Z%22%20fill%3D%22%2376251b%22/%3E%20%3C%21--%20Neck%20%26%20Head%20--%3E%20%3Crect%20x%3D%2252%22%20y%3D%2272%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22%23e0ac7e%22/%3E%20%3Ccircle%20cx%3D%2260%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23edb98a%22/%3E%20%3C%21--%20Smile%20%26%20Eyes%20--%3E%20%3Ccircle%20cx%3D%2250%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Ccircle%20cx%3D%2270%22%20cy%3D%2254%22%20r%3D%222.6%22%20fill%3D%22%232e1a12%22/%3E%20%3Cpath%20d%3D%22M52%2065%20Q60%2071%2068%2065%22%20fill%3D%22none%22%20stroke%3D%22%238c4a32%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M30%2050%20C30%2024%2C%2090%2024%2C%2090%2050%20C82%2038%2C%2065%2036%2C%2060%2040%20C50%2035%2C%2036%2038%2C%2030%2050%20Z%22%20fill%3D%22%2324160f%22/%3E%20%3C/svg%3E" alt="AI Portrait"><span>+</span></div>
+                <input value="Ameshka Mainali" data-field-id="art-name-5" placeholder="Member 5" aria-label="Art group member 5">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Gundruk Detail Page -->
+  <section class="page" id="gundruk">
+    <div class="section-heading"><h2>Gundruk, Himalian Sinki <small lang="ne">गुन्द्रुक</small></h2><p>Traditional Fermented Greens · परम्परागत गुन्द्रुक</p></div>
+    <div class="detail-hero">
+      <div class="detail-photo ph" data-slot-id="product-gundruk">Add a photo of gundruk</div>
+      <div class="detail-copy">
+        <div class="eyebrow">Food Products Section</div>
+        <h1>Gundruk, Himalian Sinki<small lang="ne">गुन्द्रुक</small></h1>
+        <blockquote class="slogan">A pinch of gundruk also known as <strong>Himalayan Sinki</strong>, a taste of generations.<small lang="ne">एक चिम्टी गुन्द्रुक, पुस्तौँको स्वाद।</small></blockquote>
+        <p>Gundruk is a traditional fermented leafy-green food prepared in many Nepali households. It reflects seasonal food preservation, local knowledge, and a way of making use of available greens.</p>
+        <p class="nepali">गुन्द्रुक नेपlी खानाको मौलिक स्वाद र परम्परागत खाद्य संरक्षणको उदाहरण हो।</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="info-panel">
+        <h2>Ingredients · सामग्री</h2>
+        <ul>
+          <li>Fresh leafy greens (हरियो साग)—traditionally mustard greens (<i>rayo ko saag</i>, रायोको साग), radish leaves (मूलाको पात), or cabbage/cauliflower leaves (बन्दा/काउलीका पात)</li>
+          <li>Clean water (सफा पानी), for washing</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h2>Cultural &amp; Ecological Value · सांस्कृतिक र पारिस्थितिक महत्त्व</h2>
+        <p>Gundruk carries seasonal food traditions and household knowledge. It can help make use of locally grown leafy vegetables, reduce avoidable food waste, and preserve familiar flavours across generations.</p>
+        <p class="nepali">स्थानीय सागको उपयोग, मौसमी खाद्य संरक्षण र पुस्तौँदेखि चलिआएको ज्ञानलाई जोड्ने परिकार।</p>
+      </div>
+      <div class="info-panel full-panel">
+        <div class="how-made-header">
+          <h2>Preparation Process · बनाउने प्रक्रिया</h2>
+          <div class="how-made-controls">
+            <button type="button" class="anim-play-btn" id="play-btn-gundruk" onclick="toggleProcessAnimation('gundruk')">
+              <span>▶</span>
+            </button>
+            </button>
+          </div>
+        </div>
+        <div class="process-progress-track" aria-hidden="true">
+          <div class="process-progress-bar" id="progress-bar-gundruk"></div>
+        </div>
+        <ol>
+          <li><b>Select and wash · छानेर धुने:</b> Choose fresh leafy greens and wash thoroughly to remove soil and grit.</li>
+          <li><b>Wilt · ओइल्याउने:</b> Spread the leaves in a sunny or warm place until surface water dries and the leaves soften.</li>
+          <li><b>Crush lightly · हल्का कुट्ने:</b> Chop if desired, then gently bruise or crush the softened leaves to help release moisture.</li>
+          <li><b>Pack for fermentation · किण्वनका लागि कोच्ने:</b> Place the greens firmly in a clean fermentation container, pressing out air pockets. Use a clean weight if needed.</li>
+          <li><b>Ferment · किण्वन गर्ने:</b> Allow to ferment in suitable conditions until pleasantly sour. Fermentation time varies with temperature and preparation.</li>
+          <li><b>Sun-dry · घाममा सुकाउने:</b> Spread the fermented greens thinly on a clean tray, cloth, or drying rack. Turn periodically until dry.</li>
+          <li><b>Store · भण्डारण गर्ने:</b> Keep fully dried gundruk in a clean, airtight container in a dry place.</li>
+        </ol>
+        <div class="process-grid">
+          <div class="process-slot ph has" data-slot-id="gundruk-step-1" data-step-label="Step 1 · साग केलाउने र धुने">Add step 1 photo</div>
+          <div class="process-slot ph has" data-slot-id="gundruk-step-2" data-step-label="Step 2 · ओइल्याएर भाँडोमा खाँद्ने">Add step 2 photo</div>
+          <div class="process-slot ph has" data-slot-id="gundruk-step-3" data-step-label="Step 3 · घाममा सुकाउने">Add step 3 photo</div>
+          <div class="process-slot ph has" data-slot-id="gundruk-step-4" data-step-label="Step 4 · सुरक्षित भण्डारण">Add step 4 photo</div>
+        </div>
+      </div>
+    </div>
+    <button class="back-home" onclick="showPage('home')">← Back to Home</button>
+  </section>
+
+  <!-- Lapsi Detail Page -->
+  <section class="page" id="lapsi">
+    <div class="section-heading"><h2>Lapsi Ko Aachar</h2><p>Nepali Hog Plum Pickle · लप्सीको अचार</p></div>
+    <div class="detail-hero">
+      <div class="detail-photo ph" data-slot-id="product-lapsi">Add a photo of lapsi</div>
+      <div class="detail-copy">
+        <div class="eyebrow">Food Products Section</div>
+        <h1>Lapsi Ko Achar<small lang="ne">लप्सीको अचार</small></h1>
+        <blockquote class="slogan">Sour, sweet, spicy: the magic of lapsi!<small lang="ne">अमिलो, गुलियो, पिरो — लप्सीको जादु!</small></blockquote>
+        <p>A beloved Nepali pickle combining the distinctive sourness of lapsi with sweetness, oil, and aromatic spices. Its taste can be adjusted to create a balance of sweet, tangy, and spicy flavours.</p>
+        <p class="nepali">लप्सीको अमिलोपन, मसला र मिठासको स्वादिलो संयोजन।</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="info-panel">
+        <h2>Ingredients · सामग्री</h2>
+        <ul>
+          <li>Lapsi (लप्सी, Nepali hog plum)</li>
+          <li>Mustard oil (तोरीको तेल)</li>
+          <li>Sugar (चिनी) or jaggery (chaku / sakhar, चाकु/सख्खर)</li>
+          <li>Regular salt (नुन) and black salt (bire nun, बिरे नुन)</li>
+          <li>Fenugreek (methi, मेथी), fennel (saunf, सौंफ), cumin (jeera, जिरा)</li>
+          <li>Dried whole red chilies (सुकेको खुर्सानी), asafoetida (hing, हिङ)</li>
+          <li>Red chili powder (खुर्सानीको धुलो), turmeric (besar, बेसार)</li>
+          <li>Roasted cumin and coriander powder (भुटेको जिरा र धनियाँको धुलो)</li>
+          <li>Timmur powder (टिमुरको धुलो)</li>
+          <li>Optional raisins (किसमिस), cashews (काजु), almonds (बदाम), or dried coconut (सुकेको नरिवल)</li>
+          <li>Green cardamom (अलैँची), cloves (लौँग), cinnamon stick (दालचिनी), bay leaf (तेजपात)</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h2>Cultural &amp; Ecological Value · सांस्कृतिक र पारिस्थितिक महत्त्व</h2>
+        <p>Lapsi is familiar in Nepali food culture and is used in a variety of homemade treats and preserves. Making achar at home connects seasonal fruit with traditional flavour-making and offers room to use ingredients sourced locally.</p>
+        <p class="nepali">स्थानीय फलफूल र घरायसी स्वादको परम्परालाई जोगाउने नेपाली अचार संस्कृति।</p>
+      </div>
+      <div class="info-panel full-panel">
+        <div class="how-made-header">
+          <h2>Preparation Process · बनाउने प्रक्रिया</h2>
+          <div class="how-made-controls">
+            <button type="button" class="anim-play-btn" id="play-btn-lapsi" onclick="toggleProcessAnimation('lapsi')">
+              <span>▶</span>
+            </button>
+            </button>
+          </div>
+        </div>
+        <div class="process-progress-track" aria-hidden="true">
+          <div class="process-progress-bar" id="progress-bar-lapsi"></div>
+        </div>
+        <ol>
+          <li><b>Boil the lapsi · लप्सी उमाल्ने:</b> Wash well and boil until the fruit softens and the skin begins to split. Drain and cool.</li>
+          <li><b>Prepare the pulp · गुदी तयार पार्ने:</b> Remove the peel, separate the pulp, and lightly mash. Remove seeds as preferred.</li>
+          <li><b>Temper the oil · तेल तताएर मसला हाल्ने:</b> Heat mustard oil, then add fenugreek, cumin, fennel, dried chilies, cardamom, cloves, cinnamon, bay leaf, and hing. Stir until aromatic.</li>
+          <li><b>Add ground spices · धुलो मसला थप्ने:</b> On low heat, add turmeric, red chili powder, roasted cumin, and roasted coriander powder; stir briefly without burning.</li>
+          <li><b>Cook the lapsi · लप्सी पकाउने:</b> Add pulp and mix well. Cook gently to reduce excess moisture.</li>
+          <li><b>Season and sweeten · नुन र गुलियो हाल्ने:</b> Add sugar or jaggery, regular salt, and black salt. Stir until melted and the mixture thickens.</li>
+          <li><b>Finish · अन्तिम चरण:</b> Mix in timmur powder and any optional dried fruit, nuts, or coconut. Cool completely before placing in a clean, dry airtight jar.</li>
+        </ol>
+        <div class="process-grid">
+          <div class="process-slot ph" data-slot-id="lapsi-step-1">Add step 1 photo</div>
+          <div class="process-slot ph" data-slot-id="lapsi-step-2">Add step 2 photo</div>
+          <div class="process-slot ph" data-slot-id="lapsi-step-3">Add step 3 photo</div>
+          <div class="process-slot ph" data-slot-id="lapsi-step-4">Add step 4 photo</div>
+        </div>
+      </div>
+    </div>
+    <button class="back-home" onclick="showPage('home')">← Back to Home</button>
+  </section>
+
+  <!-- Woolen Pouch Detail Page -->
+  <section class="page" id="pouch">
+    <div class="section-heading"><h2>Handmade Woolen Pouch</h2><p>Handcrafted Utility · हातले बुनेको ऊनीको पाउच</p></div>
+    <div class="detail-hero">
+      <div class="detail-photo ph" data-slot-id="product-pouch">Add a photo of woolen pouch</div>
+      <div class="detail-copy">
+        <div class="eyebrow">Art &amp; Craft Section</div>
+        <h1>Woolen Pouch<small lang="ne">ऊनीको पाउच</small></h1>
+        <blockquote class="slogan">The warmth of love in every hand-knit stitch.<small lang="ne">हातको बुनाइमा, मायाको न्यानोपन।</small></blockquote>
+        <p>A small handmade pouch designed to keep everyday student essentials together. Its handmade character gives each piece its own texture and charm.</p>
+        <p class="nepali">विद्यार्थीका साना सामग्री सुरक्षित र व्यवस्थित राख्न उपयोगी, हातले बनाइएको पाउच।</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="info-panel">
+        <h2>Materials · सामग्री</h2>
+        <ul>
+          <li>Wool yarn (ऊनी धागो) in selected colours</li>
+          <li>Knitting needles (बुन्ने सियो) or crochet hook</li>
+          <li>Scissors (कैंची)</li>
+          <li>Needle (सियो) and matching thread (धागो)</li>
+          <li>Button (बटन), drawstring (डोरी), or simple closure (optional)</li>
+          <li>Small lining fabric (भित्रीको कपडा), optional</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h2>Cultural &amp; Ecological Value · सांस्कृतिक र पारिस्थितिक महत्त्व</h2>
+        <p>Wool craft connects with Nepal’s textile and handwork traditions. A reusable pouch can replace disposable wrapping for small items and encourage care for handmade goods and materials.</p>
+        <p class="nepali">हस्तकला, धैर्य र पुनःप्रयोग गर्न सकिने सामग्रीको महत्वलाई देखाउने सिर्जना।</p>
+      </div>
+      <div class="info-panel full-panel">
+        <div class="how-made-header">
+          <h2>Making Process · बनाउने प्रक्रिया</h2>
+          <div class="how-made-controls">
+            <button type="button" class="anim-play-btn" id="play-btn-pouch" onclick="toggleProcessAnimation('pouch')">
+              <span>▶</span> Animate How It’s Made
+            </button>
+            </button>
+          </div>
+        </div>
+        <div class="process-progress-track" aria-hidden="true">
+          <div class="process-progress-bar" id="progress-bar-pouch"></div>
+        </div>
+        <ol>
+          <li><b>Plan the size · साइज योजना गर्ने:</b> Decide what the pouch will hold and sketch a simple shape.</li>
+          <li><b>Choose yarn · धागो छान्ने:</b> Select wool colours and a suitable thickness.</li>
+          <li><b>Make the body · पाउचको बनावट बुन्ने:</b> Knit or crochet the pouch panels, or work in rounds to form the pouch.</li>
+          <li><b>Join the sides · छेउहरू जोड्ने:</b> Stitch or crochet the edges neatly, leaving the top open.</li>
+          <li><b>Finish the opening · मुख मिलाउने:</b> Add a button, drawstring, or other simple closure if desired.</li>
+          <li><b>Neaten and check · मिलाएर जाँच्ने:</b> Trim loose ends, add optional lining, and check that the pouch is sturdy and easy to use.</li>
+        </ol>
+        <div class="process-grid">
+          <div class="process-slot ph" data-slot-id="pouch-step-1">Add step 1 photo</div>
+          <div class="process-slot ph" data-slot-id="pouch-step-2">Add step 2 photo</div>
+          <div class="process-slot ph" data-slot-id="pouch-step-3">Add step 3 photo</div>
+          <div class="process-slot ph" data-slot-id="pouch-step-4">Add step 4 photo</div>
+        </div>
+      </div>
+    </div>
+    <button class="back-home" onclick="showPage('home')">← Back to Home</button>
+  </section>
+
+  <!-- Corn-Skin Hand Fan Detail Page -->
+  <section class="page" id="fan">
+    <div class="section-heading"><h2>Comfort Clip</h2><p>Natural Craft · मकैको बोक्राबाट बनेको हात पंखा</p></div>
+    <div class="detail-hero">
+      <div class="detail-photo ph" data-slot-id="product-fan">Add a photo of corn-skin hand fan</div>
+      <div class="detail-copy">
+        <div class="eyebrow">Art &amp; Craft Section</div>
+        <h1>Comfort Clip<small lang="ne">कम्फर्ट क्लिप</small></h1>
+        <blockquote class="slogan">The Timelapse of a Nepali Soul<small lang="ne">नेपाली आत्माको टाइमलैप्स</small></blockquote>
+        <p>A tiny clasp of Nepali artistry, holding midnight strands in place—where delicate filigree meets the quiet grace of every step.</p>
+        <p class="nepali">नेपाली कलात्मकताको सानो समात्ने, मध्यरातका धागाहरूलाई थाम्दै—जहाँ नाजुक नक्काशीले प्रत्येक पाइला र शान्त सौन्दर्य भेटिन्छ।</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="info-panel">
+        <h2>Materials · सामग्री</h2>
+        <ul>
+          <li>Pearl(मोती) as jewelry</li>
+          <li>wire strain (तार) for the handle and support</li>
+          <li>Artifical Flower (कलाकी फूल)</li>
+          <li>Glue (गम) suitable for craft use</li>
+          <li>Scissors (कैंची)</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h2>Cultural &amp; Ecological Value · सांस्कृतिक र पारिस्थितिक महत्त्व</h2>
+        <p>Hand fans are a simple traditional cooling tool. Using corn husks—a plant by-product—can encourage reuse, reduce craft waste, and show how natural materials may be given a second purpose.</p>
+        <p class="nepali">फालिने कृषि सामग्रीको पुनःउपयोग, सरल जीवनशैली र वातावरणप्रतिको जिम्मेवारीलाई जोड्ने हस्तकला।</p>
+      </div>
+      <div class="info-panel full-panel">
+        <div class="how-made-header">
+          <h2>Making Process · बनाउने प्रक्रिया</h2>
+          <div class="how-made-controls">
+            <button type="button" class="anim-play-btn" id="play-btn-fan" onclick="toggleProcessAnimation('fan')">
+              <span>▶</span> Animate How It’s Made
+            </button>
+            </button>
+          </div>
+        </div>
+        <div class="process-progress-track" aria-hidden="true">
+          <div class="process-progress-bar" id="progress-bar-fan"></div>
+        </div>
+        <ol>
+          <li><b>Take a wire and needed materials · एउटा तार र आवश्यक सामग्रीहरू लिनुहोस्।</b> </li>
+          <li><b>Twist according to the need · आवश्यकता अनुसार घुमाउनुहोस्</b> </li>
+          <li><b>Provided the required shape · आवश्यक आकार प्रदान गरियो</b> </li>
+          <li><b>Insert the  beads · मनकाहरू छिराउनुहोस्</b></li>
+          <li><b>Add the Flowers · फूलहरू थप्नुहोस्</b> Attach a cardboard or thin bamboo handle/support firmly to the fan base.</li>
+          <li><b>Decorate · सजाउने:</b> Add optional thread, natural colours, or simple patterns, keeping the fan light.</li>
+          <li><b>Check the finish · अन्तिम जाँच:</b> Make sure the edges and handle are secure and comfortable to hold.</li>
+        </ol>
+        <div class="process-grid">
+          <div class="process-slot ph" data-slot-id="fan-step-1">Add step 1 photo</div>
+          <div class="process-slot ph" data-slot-id="fan-step-2">Add step 2 photo</div>
+          <div class="process-slot ph" data-slot-id="fan-step-3">Add step 3 photo</div>
+          <div class="process-slot ph" data-slot-id="fan-step-4">Add step 4 photo</div>
+        </div>
+      </div>
+    </div>
+    <button class="back-home" onclick="showPage('home')">← Back to Home</button>
+  </section>
+  <!-- Canvas Art & Keyrings Marketplace Page (Daraz-Style Grid) -->
+  <section class="page" id="canvas-keyrings">
+    <div class="daraz-section-wrapper">
+      <div class="daraz-top-bar">
+        <div>
+          <span class="daraz-nepali-heading">तपाईंको लागि मात्र · Handcrafted Collection</span>
+          <h2>Canvas Art & Keyrings Marketplace</h2>
+        </div>
+        <div class="daraz-filter-pills">
+          <button type="button" class="daraz-pill active" onclick="filterStoreItems('all', this)">All Items (12)</button>
+        </div>
+      </div>
+
+      <!-- 6-Column Product Grid -->
+      <div class="daraz-store-grid" id="daraz-store-grid">
+        <!-- Card 1: Canvas Art -->
+        <div class="daraz-card" data-item-type="canvas">
+          <div class="daraz-img-box">
+            <span class="daraz-tag">Canvas Art</span>
+            <img src="4752.jpg" onerror="this.src='Bal.png'" alt="Himalayan Sunrise Mini Canvas">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Cat trying to find the meaning of world ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.700</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Card 2: Canvas Art -->
+        <div class="daraz-card" data-item-type="canvas">
+          <div class="daraz-img-box">
+            <span class="daraz-tag">Canvas Art</span>
+            <img src="4751.jpg" onerror="this.src='Bal.png'" alt="Green School Eco Canvas Painting">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Replica of famous painting ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.600</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Canvas Art -->
+        <div class="daraz-card" data-item-type="canvas">
+          <div class="daraz-img-box">
+            <span class="daraz-tag">Canvas Art</span>
+            <img src="4747.jpg" onerror="this.src='Bal.png'" alt="Nepali Heritage Temple Canvas">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Anime painting ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.1000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Canvas Art -->
+        <div class="daraz-card" data-item-type="canvas">
+          <div class="daraz-img-box">
+            <span class="daraz-tag">Canvas Art</span>
+            <img src="4748.jpg" onerror="this.src='Bal.png'" alt="Rhododendron Floral Canvas">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Nature · </h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.800</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Canvas Art -->
+        <div class="daraz-card" data-item-type="canvas">
+          <div class="daraz-img-box">
+            <span class="daraz-tag">Canvas Art</span>
+            <img src="4749.jpg" onerror="this.src='Bal.png'" alt="Mandala Peace Canvas">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Lord Ganesha ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.750</span>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Canvas Art -->
+        <div class="daraz-card" data-item-type="canvas">
+          <div class="daraz-img-box">
+            <span class="daraz-tag">Canvas Art</span>
+            <img src="4750.jpg" onerror="this.src='Bal.png'" alt="Village Life Mini Canvas">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Kumari art ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.850</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7: Keyring -->
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4753.jpg" onerror="this.src='Bal.png'" alt="Hand-Knitted Woolen Flower Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Cute Hloy Art ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.650</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8: Keyring -->
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4754.jpg" onerror="this.src='Bal.png'" alt="Macrame Braided Eco Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Lord Krishna ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.750</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9: Keyring -->
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4755.jpg" onerror="this.src='Bal.png'" alt="Crochet Mini Pouch Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Neplai Culture </h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.1000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 10: Keyring -->
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4756.jpg" onerror="this.src='Bal.png'" alt="Nepali Dhaka Pattern Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Kumari Art·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.1000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 11: Keyring -->
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4757.jpg" onerror="this.src='Bal.png'" alt="Handmade Heart Wool Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Lord  Shiva·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.850</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 12: Keyring -->
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4758.jpg" onerror="this.src='Bal.png'" alt="Upcycled Corn-Husk & Bamboo Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Mandala ART · </h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.650</span>
+            </div>
+          </div>
+        </div>
+         <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4759.jpg" onerror="this.src='Bal.png'" alt="Upcycled Corn-Husk & Bamboo Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>One piece is real·  </h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.650</span>
+            </div>
+          </div>
+        </div> <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4760.jpg" onerror="this.src='Bal.png'" alt="Upcycled Corn-Husk & Bamboo Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Nepali Culture ·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.750</span>
+            </div>
+          </div>
+        </div>
+        <div class="daraz-card" data-item-type="Canvas Art">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Canvas Art</span>
+            <img src="4761.jpg" onerror="this.src='Bal.png'" alt="Upcycled Corn-Husk & Bamboo Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Anime  Art·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.700</span>
+            </div>
+          </div>
+        </div>
+                <div class="daraz-card" data-item-type="Keyring">
+          <div class="daraz-img-box">
+            <span class="daraz-tag keyring-tag">Keyring</span>
+            <img src="Keyring.png" onerror="this.src='Bal.png'" alt="Upcycled Corn-Husk & Bamboo Keyring">
+          </div>
+          <div class="daraz-card-body">
+            <h4 class="daraz-title"><span class="daraz-mall-badge">BJESS</span>Keyring collection·</h4>
+            <div class="daraz-price-row">
+              <span class="daraz-price">Rs.100 each</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 26px;">
+        <button class="back-home" style="margin: 0;" onclick="showPage('home')">← Back to Home</button>
+      </div>
+    </div>
+  </section>
+    <!-- About Us Detail Page -->
+  <section class="page" id="aboutpage">
+    <div class="section-heading"><h2>About Baljagriti Family</h2><p>Grade 9 &amp; 10 · Baljagriti English Secondary School</p></div>
+    <div class="detail-body">
+      <div class="info-panel full-panel">
+        <h2>Tradition · Innovation · Together</h2>
+        <p>Baljagritan is a student project that brings food traditions and handmade crafts together. Guided by our Director and mentors<Strong>Binod Subedi</Strong>,  <strong>Devraj Dhunel</strong> and <strong>Sunita Subedi</strong>, our specialized Food Products Section and Art &amp; Craft Section explore how familiar local materials, thoughtful design, and teamwork can create products that are useful while celebrating Nepali culture.</p>
+        <p class="nepali">हामी परम्परागत खाद्य परिकार र हस्तकलालाई नयाँ सोचसँग जोड्दै स्थानीय स्रोत, सीप र संस्कृतिको महत्व प्रस्तुत गर्दैछौँ।</p>
+        <p>Presented at the Student Innovation Summit, Hetauda, Nepal.</p>
+      </div>
+    </div>
+    <button class="back-home" onclick="showPage('home')">← Back to Home</button>
+  </section>
+
+  <!-------Thank You Message----->
+  <!-- Eco-Friendly Newspaper Bag & Buyer Thank You Letter Placement -->
+    <section class="bag-thankyou-section" id="thank" aria-label="Eco-Friendly Newspaper Bag and Buyer Thank You Letter">
+      <div class="section-heading">
+        <h2>Eco-Friendly Packaging & Buyer Appreciation</h2>
+        <p>Upcycled Newspaper Carry Bag & Thank You Letter for Your Purchase · वातावरणमैत्री झोला र हार्दिक धन्यवाद पत्र</p>
+      </div>
+
+      <div class="bag-thankyou-grid">
+        <!-- Left Card: Upcycled Newspaper Bag Placement -->
+        <div class="eco-bag-card">
+          <div class="category-box-header">
+            <h3>Baljagriti Store Eco-Bag · पत्रिकाको झोला</h3>
+            <span class="category-badge">100% Plastic-Free Packaging</span>
+          </div>
+          <div class="eco-bag-gallery">
+  <div class="eco-bag-photo ph has" data-slot-id="eco-bag-photo-1" style="background-image:url('eco-bag-1.jpeg')">
+    <span class="bag-photo-caption">Baljagriti Store · Thank You Seal</span>
+  </div>
+  <div class="eco-bag-photo ph has" data-slot-id="eco-bag-photo-2" style="background-image:url('eco-bag-2.jpeg')">
+    <span class="bag-photo-caption">Handcrafted Upcycled Newspaper Bags</span>
+  </div>
+  </div>
+
+
+          <div class="eco-bag-copy">
+            <div class="tagline">Every purchase carried in recycled heritage.<small lang="ne">हरेक खरिदमा वातावरणमैत्री र पुनःप्रयोगको सन्देश।</small></div>
+            <p>Every item you purchase at our stall is packed in a student-crafted carry bag folded from upcycled Nepali newspapers, fitted with a braided cord handle, and sealed with our <strong>“Baljagriti Store — Thank You For Choosing Us”</strong> emblem.</p>
+            <p class="nepali">प्लास्टिकको विकल्पमा पुराना पत्रिकाको पुनःप्रयोग गरी विद्यार्थीहरूद्वारा हातले तयार पारिएको बलियो र आकर्षक झोला।</p>
+          </div>
+        </div>
+
+        <!-- Right Card: Official Thank You Letter for Purchased Items -->
+        <div class="thankyou-letter-card" id="thankyou-letter-card">
+          <div class="thankyou-letter-paper">
+            <div class="letter-header">
+              <img src="Bal.png" alt="" class="Bal" style="width: 67px; height: auto";>
+              <div>
+                <div class="letter-school">Baljagriti English Secondary School</div>
+                <div class="letter-sub">Baljagriti Store · Grade 9 & 10 Student Innovation Summit · Hetauda-2, Nepal</div>
+              </div>
+            </div>
+
+            <div class="letter-divider"><span>𓂃˖˳·˖ ִֶָ ⋆♡⋆ ִֶָ˖·˳˖𓂃 ִֶָ</span></div>
+
+            <div class="letter-recipient-row">
+              <p>Dear buyer and supporter<br>· · ─ ·𖥸· ─ · ·· · ─ ·𖥸· ─ · ·· · ─ ·𖥸· ─ · ·· · ─ ·𖥸· ─ · ·· · ─ ·𖥸· ─ · ·· · ─ ·𖥸· </p>
+            </div>
+
+            <div class="letter-body">
+              <p>On behalf of the <strong>Baljagriti family</strong>, we extend our heartfelt gratitude to you for visiting our stall and purchasing <strong id="purchased-items-text">Gundruk (गुन्द्रुक), Lapsi Ko Aachar (लप्सीको अचार), Woolen Pouch (ऊनी पाउच), and Corn-Skin Hand Fan (हात पंखा)</strong>, presented in our handcrafted <strong>Upcycled Newspaper Eco-Bag</strong>.</p>
+              <p>Your support directly encourages student entrepreneurship, celebrates authentic Nepali food preservation and handcraft traditions, and promotes zero-waste, plastic-free packaging in our community.</p>
+              <p class="nepali">हाम्रो स्टलमा पाल्नुभई विद्यार्थीहरूको सीप, नेपाली परम्परा र वातावरणमैत्री उत्पादनहरू खरिद गरी हौसला प्रदान गर्नुभएकोमा हार्दिक आभार तथा धन्यवाद व्यक्त गर्दछौँ। तपाईंको सानो सहयोगले हाम्रो सिकाइ र सिर्जनशीलतालाई ठूलो प्रेरणा मिलेको छ।</p>
+            </div>
+
+            <div class="letter-footer">
+              <div class="letter-sign">
+                <strong>With Warm Regards,</strong>
+                <span>Baljagriti Family</span>
+
+                <small>Directed by:Principal Binod Subedi<br> 
+                  Guided by Mentors: Devraj Dhungel & Sunita Subedi</small>
+
+              </div>
+              <div class="letter-seal-badge">
+                <span>BALJAGRITI STORE</span>
+                <strong>Thank You</strong>
+                <small>❤️ FOR CHOOSING US ❤️</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+</main>
+
+<footer id="contact">
+  <div class="footer-brand">
+    <img src="Bal.png" alt="Bal" class="footer-logo">
+    <div>
+      <div class="footer-title">BJESS<br> <strong>Transforming into Green School</strong></div>
+      <div class="footer-sub">Tradition · Innovation · Together</div>
+    </div>
+  </div>
+  <div class="footer-item"><span class="footer-icon">⌖</span><div>Baljagriti English Secondary School<br>Hetauda-2, Nepal</div></div>
+  <div class="footer-item"><span class="footer-icon">⚛</span><div>Student Innovation Summit<br>Director: Binod Subedi<br>Mentors: Devraj Dhunel &amp; Sunita Subedi</div></div>
+  <div class="footer-item"><span class="footer-icon">✉</span><div><a href="mailto:infobjess2046@gmail.com">infobjess2046@gmail.com</a> · <a href="https://baljagriti.edu.np/" target="_blank" rel="noopener">baljagriti.edu.np</a><br><a href="tel:057590144">057-590144</a></div></div>
+</footer>
+
+<div class="toast-notification" id="toast-notification" role="status" aria-live="polite">Saved!</div>
+<button class="back-to-top" id="back-to-top" aria-label="Scroll back to top" title="Back to top">↑</button>
+<script src="script.js" defer></script>
+</body>
+</html>
